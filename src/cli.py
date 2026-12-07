@@ -79,5 +79,10 @@ elif args.estagio == "viz":
 
     executar(args.input, args.output)
 
+elif args.estagio == "pipeline":
+    from pipeline import executar
+
+    executar(args.input, args.output)
+
 else:
     parser.error(f"Estágio ainda não implementado: {args.estagio}")
