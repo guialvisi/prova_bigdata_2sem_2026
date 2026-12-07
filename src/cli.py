@@ -64,5 +64,10 @@ elif args.estagio == "ml":
 
     executar(args.input, args.output)
 
+elif args.estagio == "nlp":
+    from nlp import executar
+
+    executar(args.input, args.output)
+
 else:
     parser.error(f"Estágio ainda não implementado: {args.estagio}")
