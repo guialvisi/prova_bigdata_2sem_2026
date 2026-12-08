@@ -120,3 +120,15 @@ Resultado observado: 13 testes passaram.
 
 Esta suíte é de integração: depende da API em execução e dos resultados
 da amostra. Seus valores esperados não se aplicam a outros conjuntos de dados.
+## Testes com servidor automático
+
+Sem API_BASE_URL definida, a fixture de tests/test_api.py executa o
+pipeline da amostra em diretório temporário, inicia uma API em porta
+dinâmica, aguarda /health e encerra o processo ao finalizar os testes.
+
+Não é necessário iniciar o servidor manualmente nesse modo.
+Com API_BASE_URL definida, os testes usam o servidor externo informado,
+que deve conter os resultados esperados da amostra.
+
+Validação: 13 testes passaram em 19,22 segundos no Docker, com rede
+externa desativada. Evidência: evidencias/teste_api_automatico.txt.

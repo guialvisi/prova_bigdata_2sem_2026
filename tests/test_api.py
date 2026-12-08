@@ -111,3 +111,80 @@ def test_requisicoes_concorrentes():
         resposta == (200, {"status": "ok"})
         for resposta in respostas
     )
+
+@pytest.fixture(scope="module", autouse=True)
+def api_durante_testes(tmp_path_factory):
+    import socket
+    import subprocess
+    import sys
+    import time
+    from pathlib import Path
+
+    global BASE_URL
+
+    # Permite testar um servidor externo quando solicitado explicitamente.
+    if os.environ.get("API_BASE_URL"):
+        yield
+        return
+
+    raiz = Path(__file__).resolve().parents[1]
+    pasta = tmp_path_factory.mktemp("api")
+    saida = pasta / "pipeline_summary.json"
+
+    subprocess.run(
+        [
+            sys.executable, str(raiz / "src/cli.py"), "pipeline",
+            "--input", str(raiz / "data/amostra"),
+            "--output", str(saida),
+        ],
+        check=True,
+        cwd=pasta,
+        timeout=180,
+    )
+
+    with socket.socket() as reserva:
+        reserva.bind(("127.0.0.1", 0))
+        porta = reserva.getsockname()[1]
+
+    anterior = BASE_URL
+    BASE_URL = f"http://127.0.0.1:{porta}"
+
+    with (pasta / "api.log").open("w+") as log:
+        processo = subprocess.Popen(
+            [
+                sys.executable, str(raiz / "src/cli.py"), "api",
+                "--input", str(pasta),
+                "--port", str(porta),
+            ],
+            cwd=pasta,
+            stdout=log,
+            stderr=subprocess.STDOUT,
+        )
+        try:
+            limite = time.monotonic() + 15
+            while True:
+                if processo.poll() is not None:
+                    log.seek(0)
+                    pytest.fail(f"API encerrou ao iniciar:\n{log.read()}")
+
+                try:
+                    if consultar("/health") == (200, {"status": "ok"}):
+                        break
+                except OSError:
+                    pass
+
+                if time.monotonic() >= limite:
+                    log.seek(0)
+                    pytest.fail(f"API não ficou pronta:\n{log.read()}")
+                time.sleep(0.1)
+
+            yield
+        finally:
+            if processo.poll() is None:
+                processo.terminate()
+                try:
+                    processo.wait(timeout=5)
+                except subprocess.TimeoutExpired:
+                    processo.kill()
+                    processo.wait(timeout=5)
+            BASE_URL = anterior
