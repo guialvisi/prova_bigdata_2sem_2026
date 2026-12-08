@@ -1,0 +1,8 @@
+VALIDADO: JSONL e Parquet produziram resultados iguais.
+JSONL: 653966625 bytes; 1883 ms.
+Parquet: 12552187 bytes; 1516 ms.
+Reducao de bytes lidos: 98.08%.
+Razao entre leituras JSONL/Parquet: 52.10.
+Limite: uma execucao por formato; tempos sujeitos a variacao.
+A comparacao combina formato colunar, compressao e leitura seletiva.
+Nao houve particionamento nem reutilizacao de resultados.
