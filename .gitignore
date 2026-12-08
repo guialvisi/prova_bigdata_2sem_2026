@@ -34,3 +34,11 @@ credentials
 # Dados gerados localmente
 /data/escala/
 /resultados/
+
+# Arquivos locais do Terraform
+**/.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+*.tfvars
+crash.log

@@ -1,0 +1,10 @@
+[
+    {
+        "Tabela": "event_counts",
+        "Local": "s3://mercadofacil-6325197-261416185491/gold/escala/event_counts/"
+    },
+    {
+        "Tabela": "revenue_by_category",
+        "Local": "s3://mercadofacil-6325197-261416185491/gold/escala/revenue_by_category/"
+    }
+]

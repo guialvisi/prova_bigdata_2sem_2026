@@ -1,0 +1,10 @@
+2026-12-08 00:06:30  653947457 raw/escala/events.jsonl
+2026-12-08 00:06:30   88883519 raw/escala/events.parquet
+2026-12-08 00:06:30   48040028 raw/escala/features.parquet
+2026-12-08 00:06:30   35255819 raw/escala/products.json
+2026-12-08 00:06:32    2458079 raw/escala/products.parquet
+2026-12-08 00:06:30  150439717 raw/escala/reviews.jsonl
+2026-12-08 00:06:34    5231908 raw/escala/titles.txt
+
+Total Objects: 7
+   Total Size: 984256527

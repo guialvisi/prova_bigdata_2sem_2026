@@ -1,0 +1,26 @@
+terraform_data.lake: Creating...
+terraform_data.lake: Provisioning with 'local-exec'...
+terraform_data.lake (local-exec): Executing: ["/bin/bash" "-c" "set -euo pipefail\nif ! /usr/local/bin/aws s3api head-bucket \\\n  --bucket \"$BUCKET_NAME\" \\\n  --region \"$BUCKET_REGION\" >/dev/null 2>&1; then\n  if [ \"$BUCKET_REGION\" = \"us-east-1\" ]; then\n    /usr/local/bin/aws s3api create-bucket \\\n      --bucket \"$BUCKET_NAME\" \\\n      --region \"$BUCKET_REGION\"\n  else\n    /usr/local/bin/aws s3api create-bucket \\\n      --bucket \"$BUCKET_NAME\" \\\n      --region \"$BUCKET_REGION\" \\\n      --create-bucket-configuration \"LocationConstraint=$BUCKET_REGION\"\n  fi\nfi\n"]
+terraform_data.lake: Creation complete after 1s [id=78088da4-c3ee-35bd-678d-593a6b016b3d]
+aws_s3_bucket_public_access_block.lake: Creating...
+aws_s3_bucket_server_side_encryption_configuration.lake: Creating...
+aws_s3_object.job: Creating...
+aws_athena_workgroup.consultas: Creating...
+aws_glue_crawler.gold: Creating...
+aws_s3_object.job: Creation complete after 1s [id=scripts/mercadofacil_etl.py]
+aws_glue_job.etl: Creating...
+aws_s3_bucket_public_access_block.lake: Creation complete after 1s [id=mercadofacil-6325197-261416185491]
+aws_s3_bucket_server_side_encryption_configuration.lake: Creation complete after 1s [id=mercadofacil-6325197-261416185491]
+aws_athena_workgroup.consultas: Creation complete after 1s [id=mercadofacil-6325197]
+aws_glue_crawler.gold: Creation complete after 1s [id=mercadofacil-6325197-gold]
+aws_glue_job.etl: Creation complete after 1s [id=mercadofacil-6325197-etl]
+
+Apply complete! Resources: 7 added, 0 changed, 0 destroyed.
+
+Outputs:
+
+athena_workgroup = "mercadofacil-6325197"
+bucket_name = "mercadofacil-6325197-261416185491"
+crawler_name = "mercadofacil-6325197-gold"
+database_name = "mercadofacil_6325197"
+glue_job_name = "mercadofacil-6325197-etl"

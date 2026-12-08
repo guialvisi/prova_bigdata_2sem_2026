@@ -20,3 +20,9 @@ aws-lab/data
 # Dados gerados localmente
 data/escala/
 resultados/
+
+**/.terraform/
+**/*.tfstate
+**/*.tfstate.*
+**/*.tfplan
+**/*.tfvars

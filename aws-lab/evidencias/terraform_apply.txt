@@ -1,0 +1,13 @@
+aws_glue_catalog_database.gold: Creating...
+aws_s3_bucket.lake: Creating...
+aws_glue_catalog_database.gold: Creation complete after 2s [id=261416185491:mercadofacil_6325197]
+aws_s3_bucket.lake: Still creating... [00m10s elapsed]
+aws_s3_bucket.lake: Still creating... [00m20s elapsed]
+
+Error: getting S3 Bucket (mercadofacil-6325197-261416185491) Object Lock configuration: AccessDenied: User: arn:aws:sts::261416185491:assumed-role/voclabs/user5367779=Guilherme_Alvisi_Verlotta_Marcheli is not authorized to perform: s3:GetBucketObjectLockConfiguration on resource: "arn:aws:s3:::mercadofacil-6325197-261416185491" with an explicit deny in a service control policy: arn:aws:organizations::426440011372:policy/o-oxuat3k81s/service_control_policy/p-o1uydzny
+	status code: 403, request id: QGKECCKWWB9900EB, host id: EHc0DiwuqzEoyIPSS3Ind/vkVYM7l+vP8YiaXX7nkRmCetktRi82fjzTxZlHe9vWKS5GIYp0r+D8v3YbOv1Dc+Yic+N4QbCY
+
+  with aws_s3_bucket.lake,
+  on main.tf line 29, in resource "aws_s3_bucket" "lake":
+  29: resource "aws_s3_bucket" "lake" {
+
