@@ -1,0 +1,32 @@
+
+=== amostra ===
+Distribuição total: {0: 54, 1: 6}
+Registros de teste: 18
+
+Modelo: baseline_majoritario
+Acurácia: 0.888889
+Acurácia balanceada: 0.500000
+Matriz de confusão: linhas=reais, colunas=previstas; classes=[0,1]
+[[16, 0], [2, 0]]
+
+Modelo: arvore
+Acurácia: 0.944444
+Acurácia balanceada: 0.750000
+Matriz de confusão: linhas=reais, colunas=previstas; classes=[0,1]
+[[16, 0], [1, 1]]
+
+=== escala ===
+Distribuição total: {0: 4499662, 1: 500338}
+Registros de teste: 1500000
+
+Modelo: baseline_majoritario
+Acurácia: 0.900049
+Acurácia balanceada: 0.500000
+Matriz de confusão: linhas=reais, colunas=previstas; classes=[0,1]
+[[1350073, 0], [149927, 0]]
+
+Modelo: arvore
+Acurácia: 0.811153
+Acurácia balanceada: 0.499378
+Matriz de confusão: linhas=reais, colunas=previstas; classes=[0,1]
+[[1200281, 149792], [133479, 16448]]
