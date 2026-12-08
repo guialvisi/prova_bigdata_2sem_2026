@@ -84,5 +84,10 @@ elif args.estagio == "pipeline":
 
     executar(args.input, args.output)
 
+elif args.estagio == "api":
+    from api import executar
+
+    executar(args.input, args.port)    
+
 else:
     parser.error(f"Estágio ainda não implementado: {args.estagio}")
