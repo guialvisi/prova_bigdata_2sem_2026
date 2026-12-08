@@ -69,3 +69,32 @@ Pretendo concentrar o desenvolvimento em 09/12, seguindo esta ordem:
 7. Revisar a documentação, os registros de uso de IA e os arquivos de entrega.
 
 Este cronograma é uma previsão. Registrarei os horários reais e eventuais pendências, priorizando a validação local antes da execução na AWS. Caso não conclua tudo hoje, reorganizarei as atividades restantes para cumprir o prazo de 09/12 às 22h.
+## Atualização da execução — 08/12/2026
+
+O desenvolvimento foi antecipado em relação à previsão inicial de 09/12. O texto acima foi preservado como registro do planejamento; esta seção descreve o que ocorreu durante a implementação.
+
+- O ambiente Docker foi preparado com Python 3.10, Java 17 e dependências fixadas.
+- Os estágios locais, o pipeline, os gráficos e a API foram implementados e verificados.
+- A geração em escala exigiu ampliar a memória disponível ao Docker para 8 GB e gerar os formatos em invocações separadas, mantendo seed 42 e volume de cinco milhões de eventos.
+- O pipeline local em escala terminou em 73 segundos.
+- O ETL foi validado localmente, incluindo teste de rejeições na quarentena.
+- Na AWS, o provider recebeu uma negação por SCP ao consultar Object Lock do bucket. O gerenciamento desse bucket foi adaptado para terraform_data com AWS CLI, sem alteração das políticas do laboratório.
+- O Glue concluiu a amostra em 97 segundos e a escala em 142 segundos.
+- O crawler registrou as duas tabelas gold. As consultas no Athena confirmaram receita e contagens iguais às saídas locais.
+- A comparação JSONL/Parquet produziu resultados iguais e redução de 98,08% nos bytes lidos.
+- A avaliação adicional do ML mostrou que a árvore ficou abaixo do baseline majoritário em escala. Esse limite foi registrado em analise.md.
+- Os oito recursos gerenciados pelo Terraform foram destruídos. Os registros foram versionados no commit 8a85ee9.
+
+### Diagrama atualizado
+
+O diagrama abaixo foi produzido durante a documentação da implementação, em 08/12/2026. Não representa uma imagem registrada antes do desenvolvimento.
+
+![Arquitetura implementada](img/arquitetura.png)
+
+Fonte editável e geradora: [arquitetura.py](arquitetura.py).
+
+A API e os gráficos consomem resultados locais. Não foi implementada uma conexão da API com o Athena. Na AWS, o job transforma eventos e produtos; reviews e features permanecem na raw.
+
+### Pendências nesta atualização
+
+Concluir relatório de nuvem e estimativa de custos, registro do uso de IA, organização das capturas de evidência, revisão dos testes e conferência final da entrega.
