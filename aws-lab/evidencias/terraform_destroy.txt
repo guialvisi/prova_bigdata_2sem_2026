@@ -1,0 +1,70 @@
+aws_s3_bucket_public_access_block.lake: Destroying... [id=mercadofacil-6325197-261416185491]
+aws_s3_bucket_server_side_encryption_configuration.lake: Destroying... [id=mercadofacil-6325197-261416185491]
+aws_athena_workgroup.consultas: Destroying... [id=mercadofacil-6325197]
+aws_glue_job.etl: Destroying... [id=mercadofacil-6325197-etl]
+aws_glue_crawler.gold: Destroying... [id=mercadofacil-6325197-gold]
+aws_glue_crawler.gold: Destruction complete after 1s
+aws_s3_bucket_server_side_encryption_configuration.lake: Destruction complete after 1s
+aws_glue_catalog_database.gold: Destroying... [id=261416185491:mercadofacil_6325197]
+aws_athena_workgroup.consultas: Destruction complete after 1s
+aws_glue_job.etl: Destruction complete after 1s
+aws_s3_object.job: Destroying... [id=scripts/mercadofacil_etl.py]
+aws_s3_object.job: Destruction complete after 0s
+aws_glue_catalog_database.gold: Destruction complete after 0s
+aws_s3_bucket_public_access_block.lake: Destruction complete after 3s
+terraform_data.lake: Destroying... [id=78088da4-c3ee-35bd-678d-593a6b016b3d]
+terraform_data.lake: Provisioning with 'local-exec'...
+terraform_data.lake (local-exec): Executing: ["/bin/bash" "-c" "set -euo pipefail\n/usr/local/bin/aws s3 rb \"s3://$BUCKET_NAME\" \\\n  --force --region \"$BUCKET_REGION\"\n"]
+terraform_data.lake (local-exec): delete: s3://mercadofacil-6325197-261416185491/athena-results/602c4577-deea-4bb1-a878-5b59f077f554.csv
+terraform_data.lake (local-exec): delete: s3://mercadofacil-6325197-261416185491/athena-results/602c4577-deea-4bb1-a878-5b59f077f554.csv.metadata
+terraform_data.lake (local-exec): delete: s3://mercadofacil-6325197-261416185491/athena-results/1be2cc00-adc3-4748-b7c1-838d5096631e.csv.metadata
+terraform_data.lake (local-exec): delete: s3://mercadofacil-6325197-261416185491/athena-results/b91b5d41-f0d9-4e3d-80be-0cdc52ca9d8e.csv
+terraform_data.lake (local-exec): delete: s3://mercadofacil-6325197-261416185491/athena-results/1be2cc00-adc3-4748-b7c1-838d5096631e.csv
+terraform_data.lake (local-exec): delete: s3://mercadofacil-6325197-261416185491/athena-results/752b5f3a-79ea-4cf3-9beb-5b90aba66583.csv.metadata
+terraform_data.lake (local-exec): delete: s3://mercadofacil-6325197-261416185491/athena-results/b91b5d41-f0d9-4e3d-80be-0cdc52ca9d8e.csv.metadata
+terraform_data.lake (local-exec): delete: s3://mercadofacil-6325197-261416185491/athena-results/752b5f3a-79ea-4cf3-9beb-5b90aba66583.csv
+terraform_data.lake (local-exec): delete: s3://mercadofacil-6325197-261416185491/gold/amostra/revenue_by_category/part-00000-1a67897e-d99a-4fc0-a144-2d2350616528-c000.snappy.parquet
+terraform_data.lake (local-exec): delete: s3://mercadofacil-6325197-261416185491/athena-results/a28f63ea-6368-4fac-bd8d-9cd53b0ac827.txt
+terraform_data.lake (local-exec): delete: s3://mercadofacil-6325197-261416185491/comparacao/events_parquet/events.parquet
+terraform_data.lake (local-exec): delete: s3://mercadofacil-6325197-261416185491/gold/escala/event_counts/part-00000-08dbb384-dfd1-480b-994b-ed2b3c31b9f9-c000.snappy.parquet
+terraform_data.lake (local-exec): delete: s3://mercadofacil-6325197-261416185491/athena-results/47406c7e-350c-41b7-b9c7-a56455a55af1.txt
+terraform_data.lake (local-exec): delete: s3://mercadofacil-6325197-261416185491/comparacao/events_jsonl/events.jsonl
+terraform_data.lake (local-exec): delete: s3://mercadofacil-6325197-261416185491/quarantine/amostra/events/part-00000-9676e63f-49b3-4d74-9d40-a487183e1666-c000.snappy.parquet
+terraform_data.lake (local-exec): delete: s3://mercadofacil-6325197-261416185491/gold/escala/revenue_by_category/part-00000-906b67bd-3e49-4b30-b40d-bd01583a1f78-c000.snappy.parquet
+terraform_data.lake (local-exec): delete: s3://mercadofacil-6325197-261416185491/quarantine/escala/events/part-00000-1ca832db-787c-482b-8582-6c6459f2efae-c000.snappy.parquet
+terraform_data.lake (local-exec): delete: s3://mercadofacil-6325197-261416185491/gold/amostra/event_counts/part-00000-c13e44f1-0d63-49d2-be4a-a228600779fa-c000.snappy.parquet
+terraform_data.lake (local-exec): delete: s3://mercadofacil-6325197-261416185491/quarantine/escala/products/part-00000-e4576779-7735-4aab-a327-ff1a86687d4f-c000.snappy.parquet
+terraform_data.lake (local-exec): delete: s3://mercadofacil-6325197-261416185491/quarantine/amostra/products/part-00000-acf37a01-66ba-4588-b830-f30368217d40-c000.snappy.parquet
+terraform_data.lake (local-exec): delete: s3://mercadofacil-6325197-261416185491/raw/amostra/.gitkeep
+terraform_data.lake (local-exec): delete: s3://mercadofacil-6325197-261416185491/raw/amostra/events.jsonl
+terraform_data.lake (local-exec): delete: s3://mercadofacil-6325197-261416185491/raw/amostra/events.parquet
+terraform_data.lake (local-exec): delete: s3://mercadofacil-6325197-261416185491/raw/amostra/features.parquet
+terraform_data.lake (local-exec): delete: s3://mercadofacil-6325197-261416185491/raw/amostra/products.json
+terraform_data.lake (local-exec): delete: s3://mercadofacil-6325197-261416185491/raw/amostra/products.parquet
+terraform_data.lake (local-exec): delete: s3://mercadofacil-6325197-261416185491/raw/amostra/reviews.jsonl
+terraform_data.lake (local-exec): delete: s3://mercadofacil-6325197-261416185491/raw/amostra/titles.txt
+terraform_data.lake (local-exec): delete: s3://mercadofacil-6325197-261416185491/raw/escala/events.jsonl
+terraform_data.lake (local-exec): delete: s3://mercadofacil-6325197-261416185491/raw/escala/events.parquet
+terraform_data.lake (local-exec): delete: s3://mercadofacil-6325197-261416185491/raw/escala/features.parquet
+terraform_data.lake (local-exec): delete: s3://mercadofacil-6325197-261416185491/raw/escala/products.parquet
+terraform_data.lake (local-exec): delete: s3://mercadofacil-6325197-261416185491/raw/escala/products.json
+terraform_data.lake (local-exec): delete: s3://mercadofacil-6325197-261416185491/raw/escala/reviews.jsonl
+terraform_data.lake (local-exec): delete: s3://mercadofacil-6325197-261416185491/raw/escala/titles.txt
+terraform_data.lake (local-exec): delete: s3://mercadofacil-6325197-261416185491/silver/amostra/events/part-00000-4a422b45-4ea8-406f-84b3-2781a433ea77-c000.snappy.parquet
+terraform_data.lake (local-exec): delete: s3://mercadofacil-6325197-261416185491/silver/amostra/products/part-00000-2e4dc7ed-7107-4c03-a8ad-4c00f9731288-c000.snappy.parquet
+terraform_data.lake (local-exec): delete: s3://mercadofacil-6325197-261416185491/silver/escala/events/part-00000-d7eaf048-301a-4bf0-b1d4-49ed1ad1dd90-c000.snappy.parquet
+terraform_data.lake (local-exec): delete: s3://mercadofacil-6325197-261416185491/silver/escala/events/part-00001-d7eaf048-301a-4bf0-b1d4-49ed1ad1dd90-c000.snappy.parquet
+terraform_data.lake (local-exec): delete: s3://mercadofacil-6325197-261416185491/silver/escala/events/part-00002-d7eaf048-301a-4bf0-b1d4-49ed1ad1dd90-c000.snappy.parquet
+terraform_data.lake (local-exec): delete: s3://mercadofacil-6325197-261416185491/silver/escala/events/part-00003-d7eaf048-301a-4bf0-b1d4-49ed1ad1dd90-c000.snappy.parquet
+terraform_data.lake (local-exec): delete: s3://mercadofacil-6325197-261416185491/silver/escala/events/part-00005-d7eaf048-301a-4bf0-b1d4-49ed1ad1dd90-c000.snappy.parquet
+terraform_data.lake (local-exec): delete: s3://mercadofacil-6325197-261416185491/silver/escala/events/part-00004-d7eaf048-301a-4bf0-b1d4-49ed1ad1dd90-c000.snappy.parquet
+terraform_data.lake (local-exec): delete: s3://mercadofacil-6325197-261416185491/silver/escala/events/part-00006-d7eaf048-301a-4bf0-b1d4-49ed1ad1dd90-c000.snappy.parquet
+terraform_data.lake (local-exec): delete: s3://mercadofacil-6325197-261416185491/silver/escala/events/part-00007-d7eaf048-301a-4bf0-b1d4-49ed1ad1dd90-c000.snappy.parquet
+terraform_data.lake (local-exec): delete: s3://mercadofacil-6325197-261416185491/silver/escala/products/part-00000-79721774-d7c3-4a40-a52e-a7129133e49a-c000.snappy.parquet
+terraform_data.lake (local-exec): delete: s3://mercadofacil-6325197-261416185491/silver/escala/products/part-00001-79721774-d7c3-4a40-a52e-a7129133e49a-c000.snappy.parquet
+terraform_data.lake (local-exec): delete: s3://mercadofacil-6325197-261416185491/silver/escala/products/part-00002-79721774-d7c3-4a40-a52e-a7129133e49a-c000.snappy.parquet
+terraform_data.lake (local-exec): delete: s3://mercadofacil-6325197-261416185491/silver/escala/products/part-00003-79721774-d7c3-4a40-a52e-a7129133e49a-c000.snappy.parquet
+terraform_data.lake (local-exec): remove_bucket: mercadofacil-6325197-261416185491
+terraform_data.lake: Destruction complete after 3s
+
+Apply complete! Resources: 0 added, 0 changed, 8 destroyed.

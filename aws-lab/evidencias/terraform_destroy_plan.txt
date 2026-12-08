@@ -1,0 +1,239 @@
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  - destroy
+
+Terraform will perform the following actions:
+
+  # aws_athena_workgroup.consultas will be destroyed
+  - resource "aws_athena_workgroup" "consultas" {
+      - arn           = "arn:aws:athena:us-east-1:261416185491:workgroup/mercadofacil-6325197" -> null
+      - force_destroy = true -> null
+      - id            = "mercadofacil-6325197" -> null
+      - name          = "mercadofacil-6325197" -> null
+      - state         = "ENABLED" -> null
+      - tags          = {} -> null
+      - tags_all      = {
+          - "Aluno"    = "6325197"
+          - "Ambiente" = "LearnerLab"
+          - "Projeto"  = "mercadofacil"
+        } -> null
+        # (1 unchanged attribute hidden)
+
+      - configuration {
+          - bytes_scanned_cutoff_per_query     = 0 -> null
+          - enforce_workgroup_configuration    = true -> null
+          - publish_cloudwatch_metrics_enabled = true -> null
+          - requester_pays_enabled             = false -> null
+            # (1 unchanged attribute hidden)
+
+          - engine_version {
+              - effective_engine_version = "Athena engine version 3" -> null
+              - selected_engine_version  = "AUTO" -> null
+            }
+
+          - result_configuration {
+              - output_location       = "s3://mercadofacil-6325197-261416185491/athena-results/" -> null
+                # (1 unchanged attribute hidden)
+
+              - encryption_configuration {
+                  - encryption_option = "SSE_S3" -> null
+                    # (1 unchanged attribute hidden)
+                }
+            }
+        }
+    }
+
+  # aws_glue_catalog_database.gold will be destroyed
+  - resource "aws_glue_catalog_database" "gold" {
+      - arn          = "arn:aws:glue:us-east-1:261416185491:database/mercadofacil_6325197" -> null
+      - catalog_id   = "261416185491" -> null
+      - id           = "261416185491:mercadofacil_6325197" -> null
+      - name         = "mercadofacil_6325197" -> null
+      - parameters   = {} -> null
+      - tags         = {} -> null
+      - tags_all     = {
+          - "Aluno"    = "6325197"
+          - "Ambiente" = "LearnerLab"
+          - "Projeto"  = "mercadofacil"
+        } -> null
+        # (2 unchanged attributes hidden)
+
+      - create_table_default_permission {
+          - permissions = [
+              - "ALL",
+            ] -> null
+
+          - principal {
+              - data_lake_principal_identifier = "IAM_ALLOWED_PRINCIPALS" -> null
+            }
+        }
+    }
+
+  # aws_glue_crawler.gold will be destroyed
+  - resource "aws_glue_crawler" "gold" {
+      - arn                    = "arn:aws:glue:us-east-1:261416185491:crawler/mercadofacil-6325197-gold" -> null
+      - classifiers            = [] -> null
+      - database_name          = "mercadofacil_6325197" -> null
+      - id                     = "mercadofacil-6325197-gold" -> null
+      - name                   = "mercadofacil-6325197-gold" -> null
+      - role                   = "LabRole" -> null
+      - tags                   = {} -> null
+      - tags_all               = {
+          - "Aluno"    = "6325197"
+          - "Ambiente" = "LearnerLab"
+          - "Projeto"  = "mercadofacil"
+        } -> null
+        # (5 unchanged attributes hidden)
+
+      - lake_formation_configuration {
+          - use_lake_formation_credentials = false -> null
+            # (1 unchanged attribute hidden)
+        }
+
+      - lineage_configuration {
+          - crawler_lineage_settings = "DISABLE" -> null
+        }
+
+      - recrawl_policy {
+          - recrawl_behavior = "CRAWL_EVERYTHING" -> null
+        }
+
+      - s3_target {
+          - exclusions          = [] -> null
+          - path                = "s3://mercadofacil-6325197-261416185491/gold/escala/revenue_by_category/" -> null
+          - sample_size         = 0 -> null
+            # (3 unchanged attributes hidden)
+        }
+      - s3_target {
+          - exclusions          = [] -> null
+          - path                = "s3://mercadofacil-6325197-261416185491/gold/escala/event_counts/" -> null
+          - sample_size         = 0 -> null
+            # (3 unchanged attributes hidden)
+        }
+
+      - schema_change_policy {
+          - delete_behavior = "LOG" -> null
+          - update_behavior = "UPDATE_IN_DATABASE" -> null
+        }
+    }
+
+  # aws_glue_job.etl will be destroyed
+  - resource "aws_glue_job" "etl" {
+      - arn                       = "arn:aws:glue:us-east-1:261416185491:job/mercadofacil-6325197-etl" -> null
+      - connections               = [] -> null
+      - default_arguments         = {
+          - "--GOLD_PATH"                        = "s3://mercadofacil-6325197-261416185491/gold/amostra"
+          - "--QUARANTINE_PATH"                  = "s3://mercadofacil-6325197-261416185491/quarantine/amostra"
+          - "--RAW_PATH"                         = "s3://mercadofacil-6325197-261416185491/raw/amostra"
+          - "--SILVER_PATH"                      = "s3://mercadofacil-6325197-261416185491/silver/amostra"
+          - "--TempDir"                          = "s3://mercadofacil-6325197-261416185491/temp/"
+          - "--enable-continuous-cloudwatch-log" = "true"
+          - "--enable-metrics"                   = null
+          - "--job-bookmark-option"              = "job-bookmark-disable"
+          - "--job-language"                     = "python"
+        } -> null
+      - glue_version              = "4.0" -> null
+      - id                        = "mercadofacil-6325197-etl" -> null
+      - max_capacity              = 2 -> null
+      - max_retries               = 0 -> null
+      - name                      = "mercadofacil-6325197-etl" -> null
+      - non_overridable_arguments = {} -> null
+      - number_of_workers         = 2 -> null
+      - role_arn                  = "arn:aws:iam::261416185491:role/LabRole" -> null
+      - tags                      = {} -> null
+      - tags_all                  = {
+          - "Aluno"    = "6325197"
+          - "Ambiente" = "LearnerLab"
+          - "Projeto"  = "mercadofacil"
+        } -> null
+      - timeout                   = 20 -> null
+      - worker_type               = "G.1X" -> null
+        # (3 unchanged attributes hidden)
+
+      - command {
+          - name            = "glueetl" -> null
+          - python_version  = "3" -> null
+          - script_location = "s3://mercadofacil-6325197-261416185491/scripts/mercadofacil_etl.py" -> null
+            # (1 unchanged attribute hidden)
+        }
+
+      - execution_property {
+          - max_concurrent_runs = 1 -> null
+        }
+    }
+
+  # aws_s3_bucket_public_access_block.lake will be destroyed
+  - resource "aws_s3_bucket_public_access_block" "lake" {
+      - block_public_acls       = true -> null
+      - block_public_policy     = true -> null
+      - bucket                  = "mercadofacil-6325197-261416185491" -> null
+      - id                      = "mercadofacil-6325197-261416185491" -> null
+      - ignore_public_acls      = true -> null
+      - restrict_public_buckets = true -> null
+    }
+
+  # aws_s3_bucket_server_side_encryption_configuration.lake will be destroyed
+  - resource "aws_s3_bucket_server_side_encryption_configuration" "lake" {
+      - bucket                = "mercadofacil-6325197-261416185491" -> null
+      - id                    = "mercadofacil-6325197-261416185491" -> null
+        # (1 unchanged attribute hidden)
+
+      - rule {
+          - bucket_key_enabled = false -> null
+
+          - apply_server_side_encryption_by_default {
+              - sse_algorithm     = "AES256" -> null
+                # (1 unchanged attribute hidden)
+            }
+        }
+    }
+
+  # aws_s3_object.job will be destroyed
+  - resource "aws_s3_object" "job" {
+      - bucket                        = "mercadofacil-6325197-261416185491" -> null
+      - bucket_key_enabled            = false -> null
+      - content_type                  = "text/x-python" -> null
+      - etag                          = "766c914dcb4f5b308adef02677d5c63e" -> null
+      - force_destroy                 = false -> null
+      - id                            = "scripts/mercadofacil_etl.py" -> null
+      - key                           = "scripts/mercadofacil_etl.py" -> null
+      - metadata                      = {} -> null
+      - server_side_encryption        = "AES256" -> null
+      - source                        = "./../jobs/mercadofacil_etl.py" -> null
+      - source_hash                   = "766c914dcb4f5b308adef02677d5c63e" -> null
+      - storage_class                 = "STANDARD" -> null
+      - tags                          = {} -> null
+      - tags_all                      = {
+          - "Aluno"    = "6325197"
+          - "Ambiente" = "LearnerLab"
+          - "Projeto"  = "mercadofacil"
+        } -> null
+        # (13 unchanged attributes hidden)
+    }
+
+  # terraform_data.lake will be destroyed
+  - resource "terraform_data" "lake" {
+      - id               = "78088da4-c3ee-35bd-678d-593a6b016b3d" -> null
+      - input            = {
+          - bucket = "mercadofacil-6325197-261416185491"
+          - region = "us-east-1"
+        } -> null
+      - output           = {
+          - bucket = "mercadofacil-6325197-261416185491"
+          - region = "us-east-1"
+        } -> null
+      - triggers_replace = [
+          - "mercadofacil-6325197-261416185491",
+          - "us-east-1",
+        ] -> null
+    }
+
+Plan: 0 to add, 0 to change, 8 to destroy.
+
+Changes to Outputs:
+  - athena_workgroup = "mercadofacil-6325197" -> null
+  - bucket_name      = "mercadofacil-6325197-261416185491" -> null
+  - crawler_name     = "mercadofacil-6325197-gold" -> null
+  - database_name    = "mercadofacil_6325197" -> null
+  - glue_job_name    = "mercadofacil-6325197-etl" -> null
