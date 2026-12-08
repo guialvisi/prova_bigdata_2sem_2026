@@ -1,0 +1,5 @@
+SILVER VALIDADA: 60 eventos, 10 produtos e chaves únicas.
+QUARENTENA: nenhum registro rejeitado na amostra.
+GOLD VALIDADA: receitas iguais ao pipeline e contagens corretas.
+Receitas: {'eletronicos': '679.58', 'livros': '885.52', 'moda': '251.16'}
+Eventos: {'add_to_cart': 14, 'purchase': 6, 'view': 40}
