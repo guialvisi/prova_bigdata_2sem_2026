@@ -1,0 +1,45 @@
+{
+  "arquivos": {
+    "events.jsonl": {
+      "bytes": 653947457,
+      "linhas": 5000000
+    },
+    "events.parquet": {
+      "bytes": 88883519,
+      "registros": 5000000
+    },
+    "features.parquet": {
+      "bytes": 48040028,
+      "registros": 5000000
+    },
+    "products.json": {
+      "bytes": 35255819,
+      "registros": 250000
+    },
+    "products.parquet": {
+      "bytes": 2458079,
+      "registros": 250000
+    },
+    "reviews.jsonl": {
+      "bytes": 150439717,
+      "linhas": 1250000
+    },
+    "titles.txt": {
+      "bytes": 5231908,
+      "linhas": 250000
+    }
+  },
+  "hdfs_events_jsonl": {
+    "blocos_logicos": 5,
+    "dados_logicos_bytes": 653947457,
+    "dados_replicados_bytes_sem_metadados": 1961842371,
+    "replicacao": 3,
+    "replicas_de_blocos": 15,
+    "tamanho_bloco_bytes": 134217728,
+    "ultimo_bloco_bytes": 117076545
+  },
+  "medido_em_utc": "2026-12-08T00:31:27.664237+00:00",
+  "razao_bytes_events_jsonl_por_parquet": 7.3574,
+  "seed": 42,
+  "volume_eventos": 5000000
+}

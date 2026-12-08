@@ -1,0 +1,2 @@
+codigo_saida=0
+duracao_segundos=73
