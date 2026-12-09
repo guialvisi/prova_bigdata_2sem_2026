@@ -58,7 +58,7 @@ A carga proposta deve:
 
 Pergunta: qual foi a receita mensal por categoria, quantas compras foram registradas e qual foi o valor médio por evento de compra?
 
-O arquivo `sql/modelo_dimensional.sql` contém DDL relacional de referência e a consulta. O dialeto é SQLite, permitindo validar a estrutura localmente. A geração das chaves e a carga dos dados não estão implementadas nesse arquivo.
+O arquivo `modelo-dimensional.sql` contém DDL relacional de referência e a consulta. O dialeto é SQLite, permitindo validar a estrutura localmente. A geração das chaves e a carga dos dados não estão implementadas nesse arquivo.
 
 Esse DDL não deve ser executado diretamente no Athena: tabelas externas exigem definição de formato e localização, e a integridade deve ser garantida pelo processo de carga.
 
