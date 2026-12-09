@@ -155,3 +155,18 @@
 - **Limitações e riscos:** houve uma execução por formato. A comparação combina organização colunar, compressão e leitura seletiva de colunas; não isola cada fator.
 - **O que mudaria em outro cenário:** repetir as medições e avaliar filtros e particionamento compatíveis com o uso real.
 - **Evidência:** JSONL leu 653966625 bytes em 1883 ms; Parquet leu 12552187 bytes em 1516 ms. A redução de bytes lidos foi de 98,08%, com resultados iguais.
+
+## Ambiente de execução
+
+- Escolha: imagem python:3.10-slim-bookworm, com instalação do
+  openjdk-17-jdk-headless e das dependências de requirements.txt.
+- Justificativa: a imagem fornece Python 3.10, e o JDK 17 permite
+  executar o Spark. A instalação pelo requirements.txt utiliza
+  as versões de bibliotecas exigidas pelo enunciado.
+- Configuração: os diretórios de usuário e de configuração do
+  Matplotlib apontam para /tmp. O Spark utiliza o endereço local
+  127.0.0.1 e o nome localhost.
+- Limitações: a construção da imagem depende do acesso aos
+  repositórios de pacotes. A tag da imagem não está fixada por
+  digest, e os pacotes do sistema não têm versões fixadas.
+  A execução offline foi verificada separadamente nos testes.
