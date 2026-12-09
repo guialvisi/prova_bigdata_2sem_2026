@@ -98,6 +98,30 @@ Não houve avaliação contra rótulos humanos. A nota rating não foi utilizada
 
 Uma evolução seria construir uma amostra rotulada, examinar erros e comparar o léxico com um modelo supervisionado.
 
+### Comparação entre sentimento e rating
+
+As avaliações foram relacionadas à saída do NLP por review_id.
+A conferência verificou identificadores únicos e correspondência
+completa: 15 avaliações na amostra e 1.250.000 em escala.
+
+| Rating | neg | neu | pos | Total em escala |
+|---|---:|---:|---:|---:|
+| 1 | 207701 | 0 | 0 | 207701 |
+| 2 | 208883 | 0 | 0 | 208883 |
+| 3 | 0 | 416760 | 0 | 416760 |
+| 4 | 0 | 0 | 208363 | 208363 |
+| 5 | 0 | 0 | 208293 | 208293 |
+
+Considerando notas 1 e 2 como negativas, 3 como neutra e 4 e 5
+como positivas, houve concordância de 100% nos dois conjuntos.
+Na amostra, não houve avaliações com nota 5.
+
+Essa concordância descreve os dados sintéticos e não equivale
+a acurácia contra rótulos humanos. O resultado é compatível com
+um alinhamento entre os textos e as notas no gerador, hipótese
+que exige inspecionar sua lógica. Não demonstra generalização
+para avaliações reais.
+
 ## Qualidade e execução
 
 Na validação local da amostra, a silver preservou 60 eventos e 10 produtos, com chaves únicas e nenhum registro rejeitado. Os resultados gold coincidiram com o pipeline.
