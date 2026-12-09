@@ -259,6 +259,29 @@ A participação da IA foi extensa e incluiu geração de código,
 testes e documentos. Os resultados das execuções não demonstram,
 por si só, o domínio individual do aluno sobre as implementações.
 
+## Revisão final da documentação — 08/12/2026
+
+- Ferramenta: Codex, nesta conversa; identificador exato do modelo
+  não confirmado.
+- Etapas: revisão da análise, API, decisões técnicas, fundamentos,
+  planejamento, visualização, uso de IA e relatório AWS.
+- Prompts utilizados nesta revisão incluem: “me mande exatamente
+  o que preciso colocar e aonde” e “me mande o que voce mandaria”.
+  Esses exemplos não representam a transcrição completa.
+- Auxílio recebido: elaboração de textos e comandos, interpretação
+  das capturas e sugestão de uma conferência entre sentimento e rating.
+- Adotado: comparação entre sentimento e rating, esclarecimento dos
+  testes da API, ajuste do caminho do SQL dimensional, complementos
+  de documentação e instruções de reprodução da execução AWS.
+- Correção necessária: o assistente indicou docs/nuvem.md, mas o
+  arquivo existente foi localizado em aws-lab/nuvem.md.
+- Validação: revisão dos diffs e execução de git diff --check.
+  A comparação entre sentimento e rating foi executada localmente.
+  Os comandos AWS acrescentados nesta revisão não foram reexecutados;
+  a infraestrutura permaneceu removida.
+- Limite do registro: esta continuação ainda precisa ser preservada
+  na exportação da conversa; o PDF anterior não cobre toda a revisão.
+
 ## Reflexão pessoal
 
 O Codex me auxiliou na implementação, na interpretação de erros,
