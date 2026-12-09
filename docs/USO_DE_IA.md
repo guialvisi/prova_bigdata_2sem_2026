@@ -274,3 +274,5 @@ e comparar os resultados com o enunciado. A execução bem-sucedida
 dos testes não comprova, sozinha, meu domínio sobre todo o projeto.
 Ainda preciso avaliar quais partes consigo explicar e modificar
 sem auxílio.
+
+A redação desta reflexão foi sugerida pelo Codex e revisada por mim.
