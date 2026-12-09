@@ -279,8 +279,9 @@ por si só, o domínio individual do aluno sobre as implementações.
   A comparação entre sentimento e rating foi executada localmente.
   Os comandos AWS acrescentados nesta revisão não foram reexecutados;
   a infraestrutura permaneceu removida.
-- Limite do registro: esta continuação ainda precisa ser preservada
-  na exportação da conversa; o PDF anterior não cobre toda a revisão.
+- - Registro da continuação: docs/ia/conversa_ia_02.pdf.
+  A exportação cobre a revisão até o momento em que foi salva.
+  As mensagens posteriores de fechamento não estão incluídas.
 
 ## Reflexão pessoal
 
