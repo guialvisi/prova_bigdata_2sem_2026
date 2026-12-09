@@ -64,6 +64,156 @@ As escritas são overwrite, sem implementação de histórico ou carga increment
 10. Comparar JSONL e Parquet com consultas equivalentes.
 11. Planejar e executar a destruição da infraestrutura.
 
+## Reprodução da execução na AWS
+
+Os comandos abaixo partem da raiz do repositório e exigem Terraform
+>= 1.5, AWS CLI disponível em /usr/local/bin/aws, credenciais
+temporárias válidas do Learner Lab e os dados locais já gerados.
+
+Uma nova execução cria recursos e pode consumir créditos do laboratório.
+Utilize um bucket exclusivo deste projeto, pois a destruição remove
+também seus objetos.
+
+### Preparação e provisionamento
+
+Configure as variáveis abaixo com os valores do ambiente.
+O nome do bucket deve ser globalmente único.
+
+```bash
+export AWS_DEFAULT_REGION=us-east-1
+export AWS_PAGER=""
+export TF_VAR_regiao=us-east-1
+export TF_VAR_student_id=6325197
+
+read -r -p "Nome exclusivo do bucket: " TF_VAR_bucket_name
+export TF_VAR_bucket_name
+
+read -r -p "ARN da LabRole existente: " TF_VAR_lab_role_arn
+export TF_VAR_lab_role_arn
+
+terraform -chdir=aws-lab/infra init
+terraform -chdir=aws-lab/infra fmt -check
+terraform -chdir=aws-lab/infra validate
+terraform -chdir=aws-lab/infra plan -out=execucao.tfplan
+terraform -chdir=aws-lab/infra apply execucao.tfplan
+```
+
+Interrompa a sequência se algum comando falhar. Confira o plano antes
+de confirmar a criação.
+
+Obtenha os nomes provisionados:
+
+```bash
+BUCKET=$(terraform -chdir=aws-lab/infra output -raw bucket_name)
+JOB=$(terraform -chdir=aws-lab/infra output -raw glue_job_name)
+CRAWLER=$(terraform -chdir=aws-lab/infra output -raw crawler_name)
+DATABASE=$(terraform -chdir=aws-lab/infra output -raw database_name)
+WORKGROUP=$(terraform -chdir=aws-lab/infra output -raw athena_workgroup)
+```
+
+### Execução com a amostra
+
+```bash
+aws s3 cp data/amostra/ "s3://$BUCKET/raw/amostra/" --recursive
+
+RUN_AMOSTRA=$(aws glue start-job-run \
+  --job-name "$JOB" \
+  --query JobRunId --output text)
+
+aws glue get-job-run \
+  --job-name "$JOB" \
+  --run-id "$RUN_AMOSTRA" \
+  --query 'JobRun.{Estado:JobRunState,Segundos:ExecutionTime,Erro:ErrorMessage}'
+```
+
+Repita a consulta de estado até SUCCEEDED. Em caso de FAILED, TIMEOUT
+ou STOPPED, examine o erro antes de continuar. Os argumentos padrão
+do job apontam para os prefixos da amostra.
+
+### Execução em escala
+
+O diretório data/escala deve conter os sete arquivos gerados, sem
+alteração de seu conteúdo.
+
+```bash
+aws s3 cp data/escala/ "s3://$BUCKET/raw/escala/" --recursive
+
+aws s3 ls "s3://$BUCKET/raw/escala/" --recursive --summarize
+
+RUN_ESCALA=$(aws glue start-job-run \
+  --job-name "$JOB" \
+  --arguments "{\"--RAW_PATH\":\"s3://$BUCKET/raw/escala\",\"--SILVER_PATH\":\"s3://$BUCKET/silver/escala\",\"--GOLD_PATH\":\"s3://$BUCKET/gold/escala\",\"--QUARANTINE_PATH\":\"s3://$BUCKET/quarantine/escala\"}" \
+  --query JobRunId --output text)
+
+aws glue get-job-run \
+  --job-name "$JOB" \
+  --run-id "$RUN_ESCALA" \
+  --query 'JobRun.{Estado:JobRunState,Segundos:ExecutionTime,Erro:ErrorMessage}'
+```
+
+Aguarde SUCCEEDED antes de iniciar a catalogação.
+
+### Catalogação e consultas
+
+```bash
+aws glue start-crawler --name "$CRAWLER"
+
+aws glue get-crawler \
+  --name "$CRAWLER" \
+  --query 'Crawler.{Estado:State,UltimaExecucao:LastCrawl}'
+```
+
+Repita a consulta até o crawler retornar READY e sua última execução
+apresentar Status SUCCEEDED. Depois confira as tabelas:
+
+```bash
+aws glue get-tables \
+  --database-name "$DATABASE" \
+  --query 'TableList[].Name'
+```
+
+Execute uma consulta de conferência:
+
+```bash
+QUERY_ID=$(aws athena start-query-execution \
+  --work-group "$WORKGROUP" \
+  --query-execution-context "Database=$DATABASE" \
+  --query-string 'SELECT * FROM revenue_by_category ORDER BY category' \
+  --query QueryExecutionId --output text)
+
+aws athena get-query-execution \
+  --query-execution-id "$QUERY_ID" \
+  --query 'QueryExecution.{Estado:Status.State,Erro:Status.StateChangeReason,Metricas:Statistics}'
+```
+
+Após o estado SUCCEEDED, obtenha o resultado:
+
+```bash
+aws athena get-query-results --query-execution-id "$QUERY_ID"
+```
+
+As consultas adicionais estão em sql/, relativamente a este documento.
+Antes de executar os DDLs de comparação, ajuste os caminhos S3 para
+o bucket da nova execução e prepare os diretórios separados de JSONL
+e Parquet. Execute os DDLs antes das respectivas consultas e desative
+a reutilização de resultados na comparação.
+
+### Encerramento
+
+Ao concluir as verificações, mantendo as mesmas variáveis e credenciais:
+
+```bash
+terraform -chdir=aws-lab/infra plan -destroy -out=encerramento.tfplan
+terraform -chdir=aws-lab/infra apply encerramento.tfplan
+terraform -chdir=aws-lab/infra state list
+```
+
+Confira o plano de destruição antes de confirmar. A listagem final
+deve estar vazia. Recursos externos ao estado, como possíveis grupos
+de logs, precisam ser conferidos separadamente.
+
+Não versione credenciais, arquivos de estado ou planos Terraform.
+
 ## Resultados observados
 
 | Verificação | Resultado |
