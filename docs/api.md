@@ -118,8 +118,11 @@ erros 404 e 405 e requisições concorrentes.
 
 Resultado observado: 13 testes passaram.
 
-Esta suíte é de integração: depende da API em execução e dos resultados
-da amostra. Seus valores esperados não se aplicam a outros conjuntos de dados.
+Esta suíte é de integração. Sem API_BASE_URL definida, a fixture gera
+os resultados da amostra, inicia o servidor e o encerra após os testes.
+Com API_BASE_URL definida, utiliza o servidor externo informado, que deve
+disponibilizar os resultados da amostra. Os valores esperados dos testes
+não se aplicam a outros conjuntos de dados.
 ## Testes com servidor automático
 
 Sem API_BASE_URL definida, a fixture de tests/test_api.py executa o
