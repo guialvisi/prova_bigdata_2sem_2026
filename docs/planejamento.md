@@ -32,13 +32,47 @@ Spark SQL é a ferramenta utilizada para calcular a receita de compras por categ
 Lerá events.parquet e products.parquet, selecionará os eventos purchase e relacionará os dados por product_id.
 A soma usa o preço do evento, events.price, agrupado pela categoria do produto.
 A escolha atende à exigência de usar a API estruturada do Spark e expressar a agregação em SQL.
-Uma limitação que você entende: por exemplo, a junção pode exigir movimentação de dados entre partições, aumentando o custo do processamento.
+A junção pode exigir movimentação de dados entre partições,
+aumentando o custo do processamento.
 
 Escolha: Spark Structured Streaming, para contar eventos por event_type de forma acumulada.
 Motivo: atende ao requisito de consumir os dados como fluxo e aproveita o Spark já exigido em outros estágios.
 Encerramento: precisa consumir todos os arquivos disponíveis, concluir o processamento e só então exportar a contagem final.
 Alternativa: Kafka introduziria um broker e mais configuração; é preciso avaliar se essa infraestrutura ajuda neste cenário de entrada em arquivo.
 Limitação: inicializar o Spark tem custo elevado para uma amostra pequena, e a consulta exige controle de estado e encerramento.
+
+### Complemento das ferramentas — revisão de 08/12/2026
+
+Este complemento descreve as ferramentas utilizadas na implementação.
+Foi acrescentado durante a revisão final e não representa um registro
+anterior ao desenvolvimento.
+
+- Wordcount: PySpark com RDDs para explicitar as etapas de transformação
+  e agregação distribuída das palavras dos títulos.
+- NoSQL: catálogo representado como documentos JSON normalizados,
+  com agregação de categorias em memória e teste de round-trip.
+  Não foi utilizado um banco NoSQL externo.
+- ML: pandas para preparar as variáveis e scikit-learn para executar
+  a divisão treino/teste e a árvore de decisão exigidas.
+  O baseline majoritário permite avaliar criticamente a acurácia.
+- NLP: classificação por contagem dos termos do léxico especificado,
+  permitindo execução determinística e offline.
+- Ranking e percentuais: processamento dos CSVs agregados em Python,
+  preservando os critérios de desempate, ordenação e formatação.
+  A participação percentual considera somente as categorias da entrada.
+- Gráficos: Matplotlib para gerar imagens estáticas de comparação
+  de receitas e participação acumulada.
+- Pipeline: subprocessos sequenciais para isolar as etapas e
+  interromper a execução quando uma delas falha.
+- API: ThreadingHTTPServer para consultar os resultados locais
+  e atender requisições concorrentes sem framework adicional.
+- AWS: S3 para armazenamento, Glue com PySpark para o ETL,
+  crawler e Data Catalog para catalogação e Athena para consultas.
+  Terraform registra a infraestrutura; a AWS CLI contorna a
+  restrição do recurso nativo de bucket encontrada no laboratório.
+
+As alternativas, justificativas e limitações estão detalhadas
+em DECISOES.md.
 
 ## Arquitetura
 
