@@ -243,3 +243,34 @@ verificados, mas não garante atendimento integral ao enunciado.
 - Limitações: uma execução por formato não comprova desempenho
   geral; a remoção dos recursos do estado não comprova ausência
   de recursos externos, como logs do CloudWatch.
+
+## Avaliação do assistente sobre o processo
+
+Na avaliação do Codex, o desenvolvimento apresentou resultados
+técnicos verificáveis: execução do pipeline, testes no Docker,
+processamento no Glue e comparação dos resultados locais com a AWS.
+
+A IA também forneceu orientações incorretas que exigiram correção,
+como a conversão de review_id para inteiro e a identificação inicial
+de algumas capturas. Isso demonstra a necessidade de conferir
+as respostas antes de aproveitá-las.
+
+A participação da IA foi extensa e incluiu geração de código,
+testes e documentos. Os resultados das execuções não demonstram,
+por si só, o domínio individual do aluno sobre as implementações.
+
+## Reflexão pessoal
+
+O Codex me auxiliou na implementação, na interpretação de erros,
+nos comandos de execução e na documentação. Esse auxílio incluiu
+geração de código, testes e textos, conforme registrado no relatório.
+
+Houve orientações incorretas, como converter review_id para inteiro
+e associar algumas capturas aos nomes errados. As correções foram
+conferidas por novas execuções e pela revisão das imagens.
+
+O processo mostrou a importância de conferir as respostas da IA
+e comparar os resultados com o enunciado. A execução bem-sucedida
+dos testes não comprova, sozinha, meu domínio sobre todo o projeto.
+Ainda preciso avaliar quais partes consigo explicar e modificar
+sem auxílio.
