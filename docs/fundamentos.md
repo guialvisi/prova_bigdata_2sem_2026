@@ -14,6 +14,25 @@ O projeto analisa dados sintéticos de interação e compra de um comércio elet
 
 Esse volume permite exercitar técnicas de processamento, mas não demonstra, sozinho, necessidade de um cluster distribuído. O Spark local foi executado em um único notebook; a execução no Glue utilizou dois workers G.1X.
 
+## Estratégia de escalabilidade
+
+Na execução realizada, o Spark local utilizou um único notebook,
+e o Glue utilizou dois workers G.1X. Essa configuração processou
+cinco milhões de eventos, mas não foi comparada com outras
+configurações para determinar o melhor custo e desempenho.
+
+Para volumes maiores, a estratégia proposta é distribuir o
+processamento entre mais workers, ajustando as partições e
+avaliando tempo, memória e custo por execução. Aumentar workers
+não garante redução proporcional do tempo: junções e agregações
+podem exigir transferência de dados, e chaves muito concentradas
+podem sobrecarregar algumas tarefas.
+
+O uso de Parquet reduz a leitura de colunas desnecessárias.
+O particionamento deve ser escolhido conforme os filtros das
+consultas, evitando excesso de arquivos pequenos. Essas melhorias
+são propostas; não foram todas implementadas ou medidas.
+
 ## Medições realizadas
 
 | Medição | Resultado observado |
@@ -43,6 +62,15 @@ O último bloco ocupa apenas o conteúdo efetivamente gravado; não se deve calc
 
 Esta é uma simulação conceitual. Não foi implantado um cluster HDFS. O S3 utilizado na nuvem é armazenamento de objetos e não foi configurado com o fator de replicação do HDFS.
 
+Os blocos permitem distribuir partes do arquivo entre máquinas
+e processá-las em paralelo. O tamanho do bloco influencia a
+quantidade de blocos e o trabalho de gerenciamento dos metadados.
+
+O fator de replicação 3 mantém três cópias de cada bloco.
+Isso aumenta a tolerância a falhas quando as cópias são
+distribuídas adequadamente entre máquinas, ao custo de triplicar
+o armazenamento do conteúdo. Replicação não substitui backup.
+
 ## Formato físico e processamento
 
 Na comparação do Athena, JSONL e Parquet produziram resultados iguais para a mesma agregação.
@@ -59,6 +87,15 @@ A diferença de tempo foi observada em uma execução por formato e está sujeit
 ## Privacidade, ética e governança
 
 Os dados utilizados são sintéticos. Em um cenário real, identificadores de usuários e históricos de navegação poderiam permitir associação de comportamentos a pessoas, mesmo sem nome ou documento explícito.
+
+Em uma implantação com dados pessoais reais, a referência normativa
+é a Lei Geral de Proteção de Dados Pessoais (LGPD), Lei nº 13.709/2018.
+As medidas propostas se relacionam à finalidade e à necessidade
+da coleta, à segurança e à prevenção de danos. A implantação
+também exigiria definir a base legal aplicável, os prazos de
+retenção e os procedimentos para atender aos direitos dos titulares.
+Esses controles são propostas para o cenário real, não uma
+declaração de conformidade comprovada neste projeto acadêmico.
 
 As medidas propostas para uma implantação real são:
 
