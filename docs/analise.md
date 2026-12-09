@@ -145,6 +145,6 @@ Houve apenas uma execução por formato. Compressão e leitura colunar atuam con
 
 ## Próximas melhorias
 
-Prioridades: tornar os testes da API independentes de um servidor iniciado manualmente, ampliar a avaliação do ML, definir processamento incremental e histórico de produtos, e avaliar particionamento conforme consultas reais.
+Prioridades: ampliar a avaliação do ML, definir processamento incremental e histórico de produtos, e avaliar particionamento conforme consultas reais.
 
 O modelo dimensional documentado é uma proposta. A execução atual entrega os agregados gold, sem implementar a carga das dimensões e da fato propostas.
